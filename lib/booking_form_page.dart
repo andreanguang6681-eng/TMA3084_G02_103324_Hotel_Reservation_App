@@ -134,38 +134,53 @@ class _BookingFormPageState extends State<BookingFormPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Container(
-                padding: const EdgeInsets.all(22),
-                decoration: BoxDecoration(
-                  color: navy,
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: const Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'YOUR NEXT GETAWAY',
-                      style: TextStyle(
-                        color: Color(0xFFE5C98D),
-                        letterSpacing: 2,
-                        fontSize: 11,
+              // ANIMATION 1: Welcome banner fade and slide
+              TweenAnimationBuilder<double>(
+                tween: Tween<double>(begin: 0, end: 1),
+                duration: const Duration(milliseconds: 900),
+                curve: Curves.easeOutCubic,
+                builder: (context, value, child) {
+                  return Opacity(
+                    opacity: value,
+                    child: Transform.translate(
+                      offset: Offset(0, 20 * (1 - value)),
+                      child: child,
+                    ),
+                  );
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(22),
+                  decoration: BoxDecoration(
+                    color: navy,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: const Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'YOUR NEXT GETAWAY',
+                        style: TextStyle(
+                          color: Color(0xFFE5C98D),
+                          letterSpacing: 2,
+                          fontSize: 11,
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 10),
-                    Text(
-                      'Stay somewhere\nspecial.',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 27,
-                        fontWeight: FontWeight.bold,
+                      SizedBox(height: 10),
+                      Text(
+                        'Stay somewhere\nspecial.',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 27,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 8),
-                    Text(
-                      'Reserve your comfortable stay with us.',
-                      style: TextStyle(color: Colors.white70),
-                    ),
-                  ],
+                      SizedBox(height: 8),
+                      Text(
+                        'Reserve your comfortable stay with us.',
+                        style: TextStyle(color: Colors.white70),
+                      ),
+                    ],
+                  ),
                 ),
               ),
 
@@ -223,11 +238,28 @@ class _BookingFormPageState extends State<BookingFormPage> {
 
               const SizedBox(height: 20),
 
-              Text(
-                'Guests: ${_guests.round()}',
-                style: const TextStyle(
-                  color: navy,
-                  fontWeight: FontWeight.bold,
+              // ANIMATION 2: Guest counter transition
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 300),
+                transitionBuilder: (child, animation) {
+                  return FadeTransition(
+                    opacity: animation,
+                    child: SlideTransition(
+                      position: Tween<Offset>(
+                        begin: const Offset(0, 0.3),
+                        end: Offset.zero,
+                      ).animate(animation),
+                      child: child,
+                    ),
+                  );
+                },
+                child: Text(
+                  'Guests: ${_guests.round()}',
+                  key: ValueKey(_guests.round()),
+                  style: const TextStyle(
+                    color: navy,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
 
