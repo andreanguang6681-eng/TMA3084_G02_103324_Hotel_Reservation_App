@@ -61,4 +61,18 @@ void main() {
 
     expect(find.text('Four guests, two beds, living area.'), findsOneWidget);
   });
+
+  testWidgets('user can expand the single room details', (tester) async {
+    await pumpRoomList(
+      tester,
+      preferred: RoomPreference.double,
+      guests: 2,
+      checkIn: '20/12/2026',
+    );
+
+    await tester.tap(find.text('Single Room'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('One guest, one comfortable single bed.'), findsOneWidget);
+  });
 }

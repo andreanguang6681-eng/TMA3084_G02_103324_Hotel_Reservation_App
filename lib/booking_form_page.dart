@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'room_type.dart';
 import 'room_list_page.dart';
 import 'validators.dart';
+import 'map_page.dart';
 
 class BookingFormPage extends StatefulWidget {
   const BookingFormPage({super.key});
@@ -369,6 +370,25 @@ class _BookingFormPageState extends State<BookingFormPage> {
                       letterSpacing: 1,
                     ),
                   ),
+                ),
+              ),
+
+              const SizedBox(height: 12),
+
+              // VIEW HOTEL LOCATION
+              OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(builder: (_) => const MapPage()),
+                  );
+                },
+                icon: const Icon(Icons.location_on),
+                label: const Text('VIEW HOTEL LOCATION'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: navy,
+                  side: const BorderSide(color: navy),
+                  minimumSize: const Size(double.infinity, 50),
                 ),
               ),
 
