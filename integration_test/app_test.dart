@@ -6,9 +6,9 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('Hotel Reservation App launches successfully', (tester) async {
-    app.main();
+    await app.main();
 
-    await tester.pumpAndSettle(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
   });
