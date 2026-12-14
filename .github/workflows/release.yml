@@ -28,6 +28,10 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Create environment file
+        run: |
+          echo "MAPTILER_API_KEY=${{ secrets.MAPTILER_API_KEY }}" > .env
+
       - name: Run tests
         run: flutter test
 
